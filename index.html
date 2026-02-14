@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Uhhh.....</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&family=Pacifico&display=swap" rel="stylesheet">
+
+<style>
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #ffd6ec, #ffeaf6);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    overflow: hidden;
+    text-align: center;
+}
+
+.container {
+    position: relative;
+    display: none;
+}
+
+.container.active {
+    display: block;
+}
+
+h1 {
+    font-family: 'Pacifico', cursive;
+    font-size: 2.5rem;
+    color: #ff4da6;
+}
+
+img {
+    width: 200px;
+    margin: 20px 0;
+    transition: 0.4s ease;
+}
+
+.buttons {
+    position: relative;
+    margin-top: 20px;
+    display: flex;
+    justify-content: center;
+    gap: 50px;
+}
+
+button {
+    padding: 15px 30px;
+    font-size: 1.2rem;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: 0.3s ease;
+    position: relative;
+}
+
+#yesBtn {
+    background-color: #ff4da6;
+    color: white;
+}
+
+#noBtn {
+    background-color: #ff99cc;
+    color: white;
+}
+
+button:hover {
+    transform: scale(1.1);
+}
+
+#message {
+    margin: 10px 0;
+    color: #ff3385;
+    font-weight: 600;
+    min-height: 30px;
+}
+
+.fullscreen {
+    position: fixed;
+    inset: 0;
+    background: #ff4da6;
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 2rem;
+    flex-direction: column;
+    animation: fadeIn 1s ease forwards;
+}
+
+@keyframes fadeIn {
+    from {opacity: 0;}
+    to {opacity: 1;}
+}
+
+.heart {
+    position: absolute;
+    font-size: 20px;
+    animation: float 4s linear infinite;
+    color: white;
+}
+
+@keyframes float {
+    from {transform: translateY(100vh);}
+    to {transform: translateY(-10vh);}
+}
+
+@media (max-width: 600px) {
+    h1 {
+        font-size: 1.8rem;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container active" id="slide1">
+    <h1 id="slide1Text">Hi Zuzy</h1>
+    <img src="https://media.tenor.com/XLwkPdamUikAAAAj/hello-kitty.gif">
+    <br>
+    <button id="startBtn" style="background:#ff4da6;color:white;">Yes</button>
+</div>
+
+<div class="container" id="slide2">
+    <h1 id="slide2Text"></h1>
+    <br>
+    <button id="nextSlideBtn" style="background:#ff4da6;color:white;">Yeah</button>
+</div>
+
+<div class="container" id="slide3">
+    <h1 id="slide3Text"></h1>
+
+    <div id="message"></div>
+
+    <img id="mainGif" src="https://media.tenor.com/kef6YvZY7FIAAAAj/h%E1%BB%8B-h%E1%BB%8B.gif" alt="flower gif">
+
+    <div class="buttons">
+        <button id="yesBtn">Yes</button>
+        <button id="noBtn">No</button>
+    </div>
+</div>
+
+<script>
+
+function typeWriter(element, text, speed = 50, callback = null) {
+    element.textContent = '';
+    let i = 0;
+    const interval = setInterval(() => {
+        element.textContent += text.charAt(i);
+        i++;
+        if (i >= text.length) {
+            clearInterval(interval);
+            if (callback) callback();
+        }
+    }, speed);
+}
+
+const slide1 = document.getElementById("slide1");
+const slide2 = document.getElementById("slide2");
+const slide3 = document.getElementById("slide3");
+
+document.getElementById("startBtn").addEventListener("click", () => {
+    slide1.classList.remove("active");
+    slide2.classList.add("active");
+
+    const slide2Text = document.getElementById("slide2Text");
+    typeWriter(slide2Text, "It’s not spider lilies or Lao Lao ice cream, but I’ve really enjoyed talking with you.");
+});
+
+document.getElementById("nextSlideBtn").addEventListener("click", () => {
+    slide2.classList.remove("active");
+    slide3.classList.add("active");
+
+    const slide3Text = document.getElementById("slide3Text");
+    typeWriter(slide3Text, "Can I be your valentine, Zuzy?");
+});
+
+const yesBtn = document.getElementById("yesBtn");
+const noBtn = document.getElementById("noBtn");
+const message = document.getElementById("message");
+const mainGif = document.getElementById("mainGif");
+
+let scale = 1;
+let gifIndex = 0;
+
+const cuteTexts = [
+    "Are you sure? 🥺",
+    "Really sure?? 💔",
+    "Think again 😭",
+    "I’ll be very sad...",
+    "Please Zuzy 😞",
+    "Last chance!!! 💘"
+];
+
+const gifList = [
+    "https://media.tenor.com/C0CvSyj_JzYAAAAj/kitty-huhu.gif",
+    "https://media.tenor.com/o2bVKulp6VoAAAAj/booo.gif",
+    "https://media.tenor.com/V0_YnuCojo4AAAAj/hello-kitty-sweet-dreams.gif",
+    "https://media.tenor.com/Hv9Nh_RsPpEAAAAj/bunny-yes-daddy.gif"
+];
+
+let textIndex = 0;
+
+noBtn.addEventListener("click", () => {
+    scale += 0.5;
+    yesBtn.style.transform = `scale(${scale})`;
+
+    const randomX = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+    const randomY = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+    noBtn.style.position = "fixed";
+    noBtn.style.left = randomX + "px";
+    noBtn.style.top = randomY + "px";
+
+    const rotate = Math.floor(Math.random() * 360); 
+    const scaleNo = Math.random() * 0.7 + 0.3; 
+    noBtn.style.transform = `rotate(${rotate}deg) scale(${scaleNo})`;
+
+    const colors = ["#ff99cc", "#ff66aa", "#ff33aa", "#ff4da6", "#ff80bf"];
+    noBtn.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+
+    if (Math.random() > 0.5) {
+        noBtn.style.transform += " rotateX(180deg)";
+    }
+
+    message.textContent = cuteTexts[textIndex % cuteTexts.length];
+    textIndex++;
+
+    gifIndex = (gifIndex + 1) % gifList.length;
+    mainGif.src = gifList[gifIndex];
+});
+
+yesBtn.addEventListener("click", () => {
+    document.body.innerHTML = `
+        <div class="fullscreen">
+            <iframe 
+                width="0" 
+                height="0"
+                src="https://www.youtube.com/embed/oUI_tVU77cw?autoplay=1&loop=1&playlist=oUI_tVU77cw&controls=0&mute=0"
+                title="silly music"
+                frameborder="0"
+                allow="autoplay"
+            ></iframe>
+            <h1 style="color:#ff99cc; text-shadow: 2px 2px 6px #ff4da6;">YAYYY 💖</h1>
+            <img src="https://media.tenor.com/pV8Ao889VyYAAAAj/dancing-crainer.gif" style="width:250px; margin-top:20px;">
+        </div>
+    `;
+
+    for (let i = 0; i < 30; i++) {
+        let heart = document.createElement("div");
+        heart.className = "heart";
+        heart.innerHTML = "💖";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.animationDuration = (Math.random() * 3 + 2) + "s";
+        document.body.appendChild(heart);
+    }
+});
+</script>
+
+</body>
+</html>
